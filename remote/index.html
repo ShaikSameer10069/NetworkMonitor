@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Net Monitor">
+<title>Network Monitor Dashboard</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --card-hover: #f1f5f9;
+    --card-active: #e2e8f0;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --up: #16a34a;
+    --up-soft: #dcfce7;
+    --up-border: #86efac;
+    --down: #dc2626;
+    --down-soft: #fee2e2;
+    --down-border: #fca5a5;
+    --unknown: #64748b;
+    --unknown-soft: #f1f5f9;
+    --unknown-border: #cbd5e1;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.05);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b0f19;
+    --surface: #111827;
+    --card: #172033;
+    --card-hover: #1e293b;
+    --card-active: #283548;
+    --border: #232f45;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: #172554;
+    --up: #22c55e;
+    --up-soft: #052e16;
+    --up-border: #15803d;
+    --down: #ef4444;
+    --down-soft: #450a0a;
+    --down-border: #991b1b;
+    --unknown: #94a3b8;
+    --unknown-soft: #1e293b;
+    --unknown-border: #334155;
+    --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.3);
+    --shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+    --shadow-lg: 0 10px 20px -3px rgba(0,0,0,0.5);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --card: #172033;
+      --card-hover: #1e293b;
+      --card-active: #283548;
+      --border: #232f45;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: #172554;
+      --up: #22c55e;
+      --up-soft: #052e16;
+      --up-border: #15803d;
+      --down: #ef4444;
+      --down-soft: #450a0a;
+      --down-border: #991b1b;
+      --unknown: #94a3b8;
+      --unknown-soft: #1e293b;
+      --unknown-border: #334155;
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.3);
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.3);
+      --shadow-lg: 0 10px 20px -3px rgba(0,0,0,0.5);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overscroll-behavior-y: contain;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body {
+    padding-top: var(--safe-top);
+    padding-bottom: calc(20px + var(--safe-bottom));
+    min-height: 100vh;
+  }
+
+  /* ---- Header ---- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: calc(12px + var(--safe-top)) 16px 12px 16px;
+    margin-top: calc(-1 * var(--safe-top));
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(8px);
+  }
+
+  header .topRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  header h1 {
+    font-size: 17px;
+    margin: 0;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .pulseDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--unknown);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .pulseDot.ok { background: var(--up); box-shadow: 0 0 0 3px var(--up-soft); }
+  .pulseDot.bad {
+    background: var(--down);
+    box-shadow: 0 0 0 3px var(--down-soft);
+    animation: alertPulse 1.5s infinite;
+  }
+
+  @keyframes alertPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  }
+
+  .headerActions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .iconBtn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: var(--text);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .iconBtn:hover { background: var(--card-hover); border-color: var(--border-strong); }
+  .iconBtn:active { transform: scale(0.95); }
+  .iconBtn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  .iconBtn.spinning svg,
+  .iconBtn.spinning span {
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+
+  .subHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* ---- Main Container ---- */
+  main {
+    padding: 14px 16px 40px 16px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* ---- Summary KPI Cards (Clickable Filter Shortcuts) ---- */
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .summary .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+  .summary .stat:hover {
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .summary .stat.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .summary .stat .num { font-size: 20px; font-weight: 700; line-height: 1.1; }
+  .summary .stat .lbl { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
+  .summary .stat.all .num { color: var(--text); }
+  .summary .stat.up .num { color: var(--up); }
+  .summary .stat.down .num { color: var(--down); }
+  .summary .stat.unknown .num { color: var(--unknown); }
+
+  /* ---- Toolbar: Search, Sort, View, Quick Actions ---- */
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .searchRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .searchIcon {
+    position: absolute;
+    left: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  .searchInput {
+    flex: 1;
+    height: 36px;
+    padding: 0 32px 0 30px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    transition: all 0.15s ease;
+  }
+  .searchInput:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+
+  .clearSearchBtn {
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+    display: none;
+    border-radius: 50%;
+  }
+  .clearSearchBtn.show { display: block; }
+  .clearSearchBtn:hover { color: var(--text); }
+
+  .filterControlsRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .filterPills {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .filterPill {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filterPill:hover { color: var(--text); border-color: var(--border-strong); }
+  .filterPill.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .filterPill.active.down {
+    background: var(--down);
+    border-color: var(--down);
+  }
+  .filterPill.active.up {
+    background: var(--up);
+    border-color: var(--up);
+  }
+
+  .actionGroup {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .selectBox {
+    height: 30px;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .selectBox:focus { outline: none; border-color: var(--accent); }
+
+  .smallBtn {
+    height: 30px;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .smallBtn:hover { background: var(--card-hover); border-color: var(--border-strong); }
+  .smallBtn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  .resultBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    padding: 0 4px 6px 4px;
+  }
+
+  /* ---- Outage Alert Banner ---- */
+  .banner {
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    display: none;
+    line-height: 1.4;
+    box-shadow: var(--shadow-sm);
+  }
+  .banner.show { display: block; }
+  .banner.error { background: var(--down-soft); color: var(--down); border: 1px solid var(--down-border); }
+  .banner.info { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--border); }
+
+  /* ---- Branch View (Accordion) ---- */
+  .branch {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease;
+  }
+  .branch.hasOutage {
+    border-color: var(--down-border);
+  }
+
+  .branch summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 13.5px;
+    user-select: none;
+    background: var(--card);
+  }
+  .branch summary::-webkit-details-marker { display: none; }
+  .branch summary:hover { background: var(--card-hover); }
+
+  .branch summary .left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .branch summary .bName {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .branch summary .chev {
+    color: var(--text-muted);
+    transition: transform 0.15s ease;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .branch[open] summary .chev { transform: rotate(90deg); }
+
+  .branch summary .counts {
+    font-weight: 500;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge.up { background: var(--up-soft); color: var(--up); }
+  .badge.down { background: var(--down-soft); color: var(--down); }
+  .badge.unknown { background: var(--unknown-soft); color: var(--unknown); }
+
+  /* ---- Host Rows (Branch & Table Views) ---- */
+  .hostRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+  }
+  .hostRow:hover { background: var(--card-hover); }
+  .hostRow:active { background: var(--card-active); }
+
+  .hostRow .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hostRow .dot.up { background: var(--up); box-shadow: 0 0 0 2px var(--up-soft); }
+  .hostRow .dot.down { background: var(--down); box-shadow: 0 0 0 2px var(--down-soft); }
+  .hostRow .dot.unknown { background: var(--unknown); }
+
+  .hostRow .mainInfo { flex: 1; min-width: 0; }
+  .hostRow .name {
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hostRow .sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: ui-monospace, "Consolas", monospace;
+  }
+
+  .hostRow .metaInfo {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .hostRow .metaInfo .statusBadge {
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .hostRow .metaInfo .statusBadge.up { background: var(--up-soft); color: var(--up); }
+  .hostRow .metaInfo .statusBadge.down { background: var(--down-soft); color: var(--down); }
+  .hostRow .metaInfo .statusBadge.unknown { background: var(--unknown-soft); color: var(--unknown); }
+
+  .hostRow .latency {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ---- Grid / Cards View ---- */
+  .gridContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .gridCard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .gridCard:hover {
+    background: var(--card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .gridCard.down { border-left: 4px solid var(--down); }
+  .gridCard.up { border-left: 4px solid var(--up); }
+  .gridCard.unknown { border-left: 4px solid var(--unknown); }
+
+  .gridCard .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .gridCard .cName { font-size: 13.5px; font-weight: 600; line-height: 1.2; word-break: break-word; }
+  .gridCard .cTarget { font-size: 11.5px; color: var(--text-muted); font-family: ui-monospace, "Consolas", monospace; margin-top: 3px; }
+  .gridCard .cBranch { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .gridCard .cBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+  }
+
+  .emptyState {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 40px 20px;
+    background: var(--card);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+  }
+
+  /* ---- Host Detail Modal ---- */
+  .modalBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.15s ease;
+  }
+  .modalBackdrop.show { display: flex; }
+
+  .modalBox {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow-lg);
+    animation: popIn 0.2s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes popIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modalHeader h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .modalCloseBtn {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .modalCloseBtn:hover { background: var(--card-hover); color: var(--text); }
+
+  .detailGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .detailItem {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+  }
+  .detailItem.full { grid-column: 1 / -1; }
+  .detailItem .dLabel { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+  .detailItem .dValue { font-size: 13px; font-weight: 600; margin-top: 3px; word-break: break-all; }
+
+  .modalActions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* ---- Setup / Settings Overlay ---- */
+  #setupOverlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    padding-top: calc(24px + var(--safe-top));
+  }
+  #setupOverlay.show { display: flex; }
+
+  #setupOverlay .box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  #setupOverlay img.logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: block;
+    margin: 0 auto 12px auto;
+  }
+
+  #setupOverlay h2 {
+    font-size: 17px;
+    margin: 0 0 6px 0;
+    text-align: center;
+    font-weight: 700;
+  }
+  #setupOverlay p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    text-align: center;
+    margin: 0 0 16px 0;
+    line-height: 1.5;
+  }
+
+  #setupOverlay label {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  #tokenInput {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 12px;
+    font-family: ui-monospace, "Consolas", monospace;
+  }
+  #tokenInput:focus { outline: none; border-color: var(--accent); }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.92; }
+  .btn:active { transform: scale(0.98); }
+
+  .btnSecondary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btnSecondary:hover { background: var(--card-hover); }
+
+  #setupError {
+    color: var(--down);
+    font-size: 12px;
+    margin: -6px 0 12px 0;
+    display: none;
+  }
+  #setupError.show { display: block; }
+
+  @media (max-width: 480px) {
+    .summary { grid-template-columns: repeat(2, 1fr); }
+    .toolbar { padding: 10px; }
+    .filterControlsRow { flex-direction: column; align-items: stretch; }
+    .actionGroup { margin-left: 0; justify-content: space-between; }
+    .gridContainer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topRow">
+    <h1>
+      <span class="pulseDot" id="headerDot"></span>
+      Network Monitor
+    </h1>
+    <div class="headerActions">
+      <button class="iconBtn" id="btnAudio" aria-label="Toggle Audio Alerts" title="Outage Sound Alerts: Off">&#128263;</button>
+      <button class="iconBtn" id="btnTheme" aria-label="Toggle Theme" title="Theme (Auto / Light / Dark)">&#9790;</button>
+      <button class="iconBtn" id="btnRefresh" aria-label="Refresh Status" title="Refresh Now">&#8635;</button>
+      <button class="iconBtn" id="settingsBtn" aria-label="Settings" title="Server Connection Settings">&#9881;</button>
+    </div>
+  </div>
+  <div class="subHeader">
+    <span id="updatedText">Connecting&hellip;</span>
+    <span id="nextRefreshText">Auto: 15s</span>
+  </div>
+</header>
+
+<main>
+  <!-- Summary Cards / Clickable Quick Filter -->
+  <div class="summary">
+    <div class="stat all selected" id="statCardAll" title="Filter: All Devices">
+      <div class="num" id="statAll">&ndash;</div>
+      <div class="lbl">Total</div>
+    </div>
+    <div class="stat up" id="statCardUp" title="Filter: Active Devices">
+      <div class="num" id="statUp">&ndash;</div>
+      <div class="lbl">Active</div>
+    </div>
+    <div class="stat down" id="statCardDown" title="Filter: Inactive Devices">
+      <div class="num" id="statDown">&ndash;</div>
+      <div class="lbl">Inactive</div>
+    </div>
+    <div class="stat unknown" id="statCardUnknown" title="Filter: Unknown Devices">
+      <div class="num" id="statUnknown">&ndash;</div>
+      <div class="lbl">Unknown</div>
+    </div>
+  </div>
+
+  <!-- Outage Alert Banner -->
+  <div class="banner" id="banner"></div>
+
+  <!-- Toolbar: Search, Sort, Filters, View Mode, Export -->
+  <div class="toolbar">
+    <div class="searchRow">
+      <span class="searchIcon">&#128269;</span>
+      <input type="text" id="searchInput" class="searchInput" placeholder="Search hosts by name, IP, branch, type... (/ to focus)" autocomplete="off" spellcheck="false">
+      <button class="clearSearchBtn" id="clearSearchBtn" title="Clear Search">&times;</button>
+    </div>
+
+    <div class="filterControlsRow">
+      <div class="filterPills">
+        <button class="filterPill active" data-filter="ALL">All</button>
+        <button class="filterPill up" data-filter="UP">Active</button>
+        <button class="filterPill down" data-filter="DOWN">Inactive</button>
+        <button class="filterPill" data-filter="UNKNOWN">Unknown</button>
+      </div>
+
+      <div class="actionGroup">
+        <!-- Sort Selector -->
+        <select id="sortSelect" class="selectBox" title="Sort By">
+          <option value="name">Sort: Name (A-Z)</option>
+          <option value="target">Sort: IP Address</option>
+          <option value="status">Sort: Down First</option>
+          <option value="responseTime">Sort: Response Time</option>
+          <option value="uptime">Sort: Uptime %</option>
+          <option value="branch">Sort: Branch</option>
+        </select>
+
+        <button class="smallBtn" id="btnSortOrder" title="Toggle Sort Direction (Ascending / Descending)">
+          <span id="sortOrderIcon">&#9650;</span>
+        </button>
+
+        <!-- View Mode: Branch vs Cards vs Table -->
+        <select id="viewSelect" class="selectBox" title="Layout View">
+          <option value="branch">View: Branches</option>
+          <option value="grid">View: Cards Grid</option>
+          <option value="table">View: Flat List</option>
+        </select>
+
+        <!-- Refresh Interval Selector -->
+        <select id="intervalSelect" class="selectBox" title="Auto-Refresh Interval">
+          <option value="5000">5s</option>
+          <option value="10000">10s</option>
+          <option value="15000" selected>15s</option>
+          <option value="30000">30s</option>
+          <option value="60000">60s</option>
+          <option value="0">Pause</option>
+        </select>
+
+        <!-- Export CSV Button -->
+        <button class="smallBtn" id="btnExportCsv" title="Export Current View to CSV">
+          <span>&#10515; CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Summary Line -->
+  <div class="resultBar">
+    <span id="matchCountText">Loading hosts...</span>
+    <span id="accordionActions" style="display:none;">
+      <button class="smallBtn" id="btnExpandAll" style="height:24px; padding:0 6px; font-size:11px;">Expand All</button>
+      <button class="smallBtn" id="btnCollapseAll" style="height:24px; padding:0 6px; font-size:11px;">Collapse All</button>
+    </span>
+  </div>
+
+  <!-- Main Hosts Display Area -->
+  <div id="hostContainer"></div>
+</main>
+
+<!-- Host Details Modal -->
+<div class="modalBackdrop" id="hostModalBackdrop">
+  <div class="modalBox" id="hostModalBox">
+    <div class="modalHeader">
+      <h3 id="modalHostTitle">Host Details</h3>
+      <button class="modalCloseBtn" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="detailGrid">
+      <div class="detailItem full">
+        <div class="dLabel">Target (IP / Address)</div>
+        <div class="dValue" id="modalTarget">&ndash;</div>
+      </div>
+      <div class="detailItem">
+        <div class="dLabel">Live Status</div>
+        <div class="dValue" id="modalStatus">&ndash;</div>
+      </div>
+      <div class="detailItem">
+        <div class="dLabel">Response Time</div>
+        <div class="dValue" id="modalLatency">&ndash;</div>
+      </div>
+      <div class="detailItem">
+        <div class="dLabel">Monitor Protocol</div>
+        <div class="dValue" id="modalType">&ndash;</div>
+      </div>
+      <div class="detailItem">
+        <div class="dLabel">Branch / Group</div>
+        <div class="dValue" id="modalBranch">&ndash;</div>
+      </div>
+      <div class="detailItem">
+        <div class="dLabel">Estimated Uptime</div>
+        <div class="dValue" id="modalUptime">&ndash;</div>
+      </div>
+      <div class="detailItem">
+        <div class="dLabel">Last State Change</div>
+        <div class="dValue" id="modalLastChange">&ndash;</div>
+      </div>
+    </div>
+    <div class="modalActions">
+      <button class="btn btnSecondary" id="btnCopyIp">Copy IP</button>
+      <button class="btn" id="btnOpenWeb">Open in Browser</button>
+    </div>
+  </div>
+</div>
+
+<!-- Setup / Connection Settings Overlay -->
+<div id="setupOverlay">
+  <div class="box">
+    <img class="logo" src="icon-192.png" alt="Logo">
+    <h2>Connect to NetworkMonitor</h2>
+    <p>Enter the access token shown in the <b>Remote Access</b> tab of NetworkMonitor on your computer.</p>
+    <label for="tokenInput">Access token</label>
+    <input id="tokenInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="e.g. aB3xQ9...">
+    <div id="setupError">That token was not accepted. Double-check it and try again.</div>
+    <button class="btn" id="connectBtn">Connect Dashboard</button>
+    <button class="btn btnSecondary" id="cancelSetupBtn" style="margin-top:8px; display:none;">Close</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

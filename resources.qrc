@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="app_logo.png">assets/app_logo.png</file>
+        <file>assets/app_logo.png</file>
+        <file>assets/up.png</file>
+        <file>assets/down.png</file>
+        <file>assets/total.png</file>
+    </qresource>
+    <qresource prefix="/remote">
+        <file alias="index.html">remote/index.html</file>
+        <file alias="app.js">remote/app.js</file>
+        <file alias="manifest.json">remote/manifest.json</file>
+        <file alias="sw.js">remote/sw.js</file>
+        <file alias="icon-192.png">remote/icon-192.png</file>
+        <file alias="icon-512.png">remote/icon-512.png</file>
+    </qresource>
+</RCC>

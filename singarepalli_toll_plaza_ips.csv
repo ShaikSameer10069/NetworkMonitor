@@ -1,0 +1,110 @@
+Name,Target,Type,Extra,Group
+Lane 01,192.168.1.11,Ping,,Lane
+AVC 01,192.168.1.31,Ping,,AVC
+ICS Camera Lane 01,192.168.1.51,Ping,,Cameras
+LPIC Camera Lane 01,192.168.1.71,Ping,,Cameras
+RFID Lane 01,192.168.1.91,Ping,,Cameras
+Lane 02,192.168.1.12,Ping,,Lane
+AVC 02,192.168.1.32,Ping,,AVC
+ICS Camera Lane 02,192.168.1.52,Ping,,Cameras
+LPIC Camera Lane 02,192.168.1.72,Ping,,Cameras
+RFID Lane 02,192.168.1.92,Ping,,Cameras
+Lane 03,192.168.1.13,Ping,,Lane
+AVC 03,192.168.1.33,Ping,,AVC
+ICS Camera Lane 03,192.168.1.53,Ping,,Cameras
+LPIC Camera Lane 03,192.168.1.73,Ping,,Cameras
+RFID Lane 03,192.168.1.93,Ping,,Cameras
+Lane 04,192.168.1.14,Ping,,Lane
+AVC 04,192.168.1.34,Ping,,AVC
+ICS Camera Lane 04,192.168.1.54,Ping,,Cameras
+LPIC Camera Lane 04,192.168.1.74,Ping,,Cameras
+RFID Lane 04,192.168.1.94,Ping,,Cameras
+Lane 05,192.168.1.15,Ping,,Lane
+AVC 05,192.168.1.35,Ping,,AVC
+ICS Camera Lane 05,192.168.1.55,Ping,,Cameras
+LPIC Camera Lane 05,192.168.1.75,Ping,,Cameras
+RFID Lane 05,192.168.1.95,Ping,,Cameras
+Lane 06,192.168.1.16,Ping,,Lane
+AVC 06,192.168.1.36,Ping,,AVC
+ICS Camera Lane 06,192.168.1.56,Ping,,Cameras
+LPIC Camera Lane 06,192.168.1.76,Ping,,Cameras
+RFID Lane 06,192.168.1.96,Ping,,Cameras
+Lane 07,192.168.1.17,Ping,,Lane
+AVC 07,192.168.1.37,Ping,,AVC
+ICS Camera Lane 07,192.168.1.57,Ping,,Cameras
+LPIC Camera Lane 07,192.168.1.77,Ping,,Cameras
+RFID Lane 07,192.168.1.97,Ping,,Cameras
+Lane 08,192.168.1.18,Ping,,Lane
+AVC 08,192.168.1.38,Ping,,AVC
+ICS Camera Lane 08,192.168.1.58,Ping,,Cameras
+LPIC Camera Lane 08,192.168.1.78,Ping,,Cameras
+RFID Lane 08,192.168.1.98,Ping,,Cameras
+Lane 09,192.168.1.19,Ping,,Lane
+AVC 09,192.168.1.39,Ping,,AVC
+ICS Camera Lane 09,192.168.1.59,Ping,,Cameras
+LPIC Camera Lane 09,192.168.1.79,Ping,,Cameras
+RFID Lane 09,192.168.1.99,Ping,,Cameras
+Lane 10,192.168.1.20,Ping,,Lane
+AVC 10,192.168.1.40,Ping,,AVC
+ICS Camera Lane 10,192.168.1.60,Ping,,Cameras
+LPIC Camera Lane 10,192.168.1.80,Ping,,Cameras
+RFID Lane 10,192.168.1.100,Ping,,Cameras
+Lane 11,192.168.1.21,Ping,,Lane
+AVC 11,192.168.1.41,Ping,,AVC
+ICS Camera Lane 11,192.168.1.61,Ping,,Cameras
+LPIC Camera Lane 11,192.168.1.81,Ping,,Cameras
+RFID Lane 11,192.168.1.101,Ping,,Cameras
+Lane 12,192.168.1.22,Ping,,Lane
+AVC 12,192.168.1.42,Ping,,AVC
+ICS Camera Lane 12,192.168.1.62,Ping,,Cameras
+LPIC Camera Lane 12,192.168.1.82,Ping,,Cameras
+RFID Lane 12,192.168.1.102,Ping,,Cameras
+Lane 13,192.168.1.23,Ping,,Lane
+AVC 13,192.168.1.43,Ping,,AVC
+ICS Camera Lane 13,192.168.1.63,Ping,,Cameras
+LPIC Camera Lane 13,192.168.1.83,Ping,,Cameras
+RFID Lane 13,192.168.1.103,Ping,,Cameras
+Lane 14,192.168.1.24,Ping,,Lane
+AVC 14,192.168.1.44,Ping,,AVC
+ICS Camera Lane 14,192.168.1.64,Ping,,Cameras
+LPIC Camera Lane 14,192.168.1.84,Ping,,Cameras
+RFID Lane 14,192.168.1.104,Ping,,Cameras
+Lane 15,192.168.1.25,Ping,,Lane
+AVC 15,192.168.1.45,Ping,,AVC
+ICS Camera Lane 15,192.168.1.65,Ping,,Cameras
+LPIC Camera Lane 15,192.168.1.85,Ping,,Cameras
+RFID Lane 15,192.168.1.105,Ping,,Cameras
+Lane 16,192.168.1.26,Ping,,Lane
+AVC 16,192.168.1.46,Ping,,AVC
+ICS Camera Lane 16,192.168.1.66,Ping,,Cameras
+LPIC Camera Lane 16,192.168.1.86,Ping,,Cameras
+RFID Lane 16,192.168.1.106,Ping,,Cameras
+Server Room IP,192.168.1.10,Ping,,Rooms / Other
+Server Room NVR 1,192.168.1.214,Ping,,Rooms / Other
+Server Room NVR 2,192.168.1.215,Ping,,Rooms / Other
+PTZ Parking,192.168.1.151,Ping,,Cameras
+PTZ Suryapeta Side,192.168.1.152,Ping,,Cameras
+PTZ Khammam Side,192.168.1.153,Ping,,Cameras
+Control Room 1,192.168.1.154,Ping,,Rooms / Other
+Control Room 2,192.168.1.155,Ping,,Rooms / Other
+Server Room,192.168.1.156,Ping,,Rooms / Other
+UPS Room,192.168.1.157,Ping,,Rooms / Other
+ATM Room 1,192.168.1.158,Ping,,Rooms / Other
+ATM Room 2,192.168.1.159,Ping,,Rooms / Other
+POS Room,192.168.1.160,Ping,,Rooms / Other
+IT Room (Vijay Sir),192.168.1.161,Ping,,Rooms / Other
+Toll Manager Room,192.168.1.162,Ping,,Rooms / Other
+Booth Camera Lane-1,192.168.1.111,Ping,,Cameras
+Booth Camera Lane-16,192.168.1.112,Ping,,Cameras
+Exempt Camera Lane-1,192.168.1.113,Ping,,Cameras
+Exempt Camera Lane-16,192.168.1.114,Ping,,Cameras
+SWB Suryapeta Side,192.168.1.133,Ping,,Cameras
+SWB Khammam Side,192.168.1.136,Ping,,Cameras
+Vault Room,192.168.1.163,Ping,,Rooms / Other
+Cashup Room,192.168.1.164,Ping,,Rooms / Other
+Main Entry,192.168.1.165,Ping,,Cameras
+Back Entry,192.168.1.166,Ping,,Cameras
+Exit Camera,192.168.1.167,Ping,,Cameras
+Pentry Room,192.168.1.168,Ping,,Rooms / Other
+O&M Room,192.168.1.169,Ping,,Rooms / Other
+Medical and Post,192.168.1.178,Ping,,Rooms / Other
