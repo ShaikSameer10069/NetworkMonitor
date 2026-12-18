@@ -1,8 +1,7 @@
 # NetworkMonitor — Fixed & Lightweight Build
 
-## Tera asli problem: PC hang hona jab ping check hota hai
 
-**Root cause mil gaya:** `mainwindow.cpp` ka `checkIPs()` function har host ke liye
+**Root cause :** `mainwindow.cpp` ka `checkIPs()` function har host ke liye
 **2 baar** `ping` process chalata tha, aur dono baar `process.waitForFinished()`
 call karta tha **bina kisi timeout ke** — jiska Qt default **30 seconds** hota hai.
 Ye sab seedha **GUI (main) thread** par ho raha tha. Matlab agar 5 hosts down hain,
